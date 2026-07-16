@@ -114,8 +114,19 @@ if (!rating || rating < 1 || rating > 5) {
  }
  }
  // Auth functions
- function showLogin() { /* Cognito login implementation */ }
- function showSignup() { /* Cognito signup implementation */ }
+const COGNITO_DOMAIN = "https://bookwise-auth-team-ruth-netsanet.auth.us-east-1.amazoncognito.com/";
+const CLIENT_ID = "1hg6mcmndf0rkud47o4r3umb8k";
+const REDIRECT_URI = "http://bookwise-frontend-qiyas.s3-website-us-east-1.amazonaws.com/";
+
+function showLogin() {
+    window.location.href =
+    `${COGNITO_DOMAIN}/login?client_id=${CLIENT_ID}&response_type=code&scope=email+openid+profile&redirect_uri=${REDIRECT_URI}`;
+}
+
+function showSignup() {
+    window.location.href =
+    `${COGNITO_DOMAIN}/signup?client_id=${CLIENT_ID}&response_type=code&scope=email+openid+profile&redirect_uri=${REDIRECT_URI}`;
+}
  // Initial load
  loadBooks();
  </script>
